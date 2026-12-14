@@ -1,6 +1,5 @@
-import { isDesktop } from "./desktop";
-
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+// The server bundled with the Mac app.
+const API_BASE = "http://localhost:47822/api";
 
 function getToken(): string | null {
   return localStorage.getItem("token");
@@ -41,16 +40,11 @@ async function fetchAPI<T>(path: string, options: RequestInit = {}): Promise<T> 
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
 
   if (res.status === 401) {
-    const isAuth = path === "/auth/login" || path === "/auth/register";
-    if (!isAuth) {
-      clearToken();
-      if (!isDesktop) {
-        window.location.href = "/login";
-      } else if (Date.now() - Number(sessionStorage.getItem("reauthAt") || 0) > 10000) {
-        // The desktop app signs in automatically; reload to get a fresh session.
-        sessionStorage.setItem("reauthAt", String(Date.now()));
-        window.location.reload();
-      }
+    clearToken();
+    // The app signs in automatically; reload to get a fresh session (at most every 10 seconds).
+    if (Date.now() - Number(sessionStorage.getItem("reauthAt") || 0) > 10000) {
+      sessionStorage.setItem("reauthAt", String(Date.now()));
+      window.location.reload();
     }
     throw new Error(await parseErrorText(res) || "Unauthorized");
   }
@@ -63,25 +57,7 @@ async function fetchAPI<T>(path: string, options: RequestInit = {}): Promise<T> 
   return res.json();
 }
 
-// ─── Auth ───
-export async function login(username: string, password: string) {
-  const data = await fetchAPI<{ token: string; username: string; email: string }>("/auth/login", {
-    method: "POST",
-    body: JSON.stringify({ username, password }),
-  });
-  setToken(data.token);
-  return data;
-}
-
-export async function register(username: string, email: string, password: string, phoneNumber?: string) {
-  const data = await fetchAPI<{ token: string; username: string; email: string }>("/auth/register", {
-    method: "POST",
-    body: JSON.stringify({ username, email, password, phoneNumber }),
-  });
-  setToken(data.token);
-  return data;
-}
-
+// ─── Profile ───
 export interface Profile {
   id: number;
   username: string;
@@ -398,13 +374,6 @@ export interface CalendarData {
 
 export async function getCalendarRevisions(month: number, year: number) {
   return fetchAPI<CalendarData>(`/calendar/revisions?month=${month}&year=${year}`);
-}
-
-export async function authorizeCalendar(code: string) {
-  return fetchAPI<{ message: string }>("/calendar/authorize", {
-    method: "POST",
-    body: JSON.stringify({ code, redirectUri: "postmessage" }),
-  });
 }
 
 export async function startCalendarOAuth() {

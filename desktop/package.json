@@ -27,8 +27,8 @@
         "to": "pgsql"
       },
       {
-        "from": "resources/web",
-        "to": "web"
+        "from": "resources/ui",
+        "to": "ui"
       },
       {
         "from": "resources/algorecall-server.jar",

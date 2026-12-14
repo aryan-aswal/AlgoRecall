@@ -1,4 +1,4 @@
-// Bridge provided by the macOS app's preload script (undefined in the browser).
+// Bridge provided by the Mac app's preload script (undefined if the UI is opened in a plain browser).
 export interface DesktopBridge {
   getSession: () => Promise<{ token: string; isNew: boolean }>;
   markWelcomed: () => Promise<void>;
@@ -16,4 +16,3 @@ declare global {
 }
 
 export const desktop: DesktopBridge | undefined = window.algorecallDesktop;
-export const isDesktop = !!desktop;

@@ -31,47 +31,6 @@ class CalendarControllerTest {
     private CalendarController calendarController;
 
     @Test
-    void authorizeCalendar_success() {
-        when(userDetails.getUsername()).thenReturn("alice");
-        doNothing().when(googleCalendarService).exchangeAuthCode("alice", "auth-code", "postmessage");
-
-        ResponseEntity<Map<String, String>> response =
-                calendarController.authorizeCalendar(Map.of("code", "auth-code"), userDetails);
-
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(response.getBody()).containsEntry("message", "Google Calendar connected");
-        verify(googleCalendarService).syncUnsyncedRevisions("alice");
-    }
-
-    @Test
-    void authorizeCalendar_missingCode_returnsBadRequest() {
-        ResponseEntity<Map<String, String>> response =
-                calendarController.authorizeCalendar(Map.of(), userDetails);
-
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-        assertThat(response.getBody()).containsEntry("error", "Authorization code is required");
-    }
-
-    @Test
-    void authorizeCalendar_blankCode_returnsBadRequest() {
-        ResponseEntity<Map<String, String>> response =
-                calendarController.authorizeCalendar(Map.of("code", "  "), userDetails);
-
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-    }
-
-    @Test
-    void authorizeCalendar_customRedirectUri() {
-        when(userDetails.getUsername()).thenReturn("alice");
-        doNothing().when(googleCalendarService).exchangeAuthCode("alice", "code", "http://localhost:3000");
-
-        calendarController.authorizeCalendar(
-                Map.of("code", "code", "redirectUri", "http://localhost:3000"), userDetails);
-
-        verify(googleCalendarService).exchangeAuthCode("alice", "code", "http://localhost:3000");
-    }
-
-    @Test
     void disconnectCalendar_success() {
         when(userDetails.getUsername()).thenReturn("alice");
         doNothing().when(googleCalendarService).disconnect("alice");

@@ -1,9 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./lib/auth-context";
-import { isDesktop } from "./lib/desktop";
 import { Toaster } from "sonner";
-import LoginPage from "./pages/Login";
 import AppLayout from "./components/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import Library from "./pages/Library";
@@ -22,8 +20,6 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* The macOS app signs in automatically, so it has no login screen. */}
-          <Route path="/login" element={isDesktop ? <Navigate to="/" replace /> : <LoginPage />} />
           <Route element={<AppLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="library" element={<Library />} />

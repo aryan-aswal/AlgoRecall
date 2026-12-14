@@ -21,7 +21,7 @@ const PG_CTL = path.join(RES, "pgsql", "bin", "pg_ctl");
 const INITDB = path.join(RES, "pgsql", "bin", "initdb");
 const JAVA = path.join(RES, "jre", "bin", "java");
 const JAR = path.join(RES, "algorecall-server.jar");
-const WEB_DIR = path.join(RES, "web");
+const UI_DIR = path.join(RES, "ui");
 
 let mainWindow = null;
 let javaProc = null;
@@ -297,10 +297,10 @@ function startWebServer() {
     webServer = http.createServer((req, res) => {
       let urlPath;
       try { urlPath = decodeURIComponent(new URL(req.url, WEB_ORIGIN).pathname); } catch { res.writeHead(400).end(); return; }
-      let file = path.normalize(path.join(WEB_DIR, urlPath));
-      const inside = file === WEB_DIR || file.startsWith(WEB_DIR + path.sep);
+      let file = path.normalize(path.join(UI_DIR, urlPath));
+      const inside = file === UI_DIR || file.startsWith(UI_DIR + path.sep);
       if (!inside || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-        file = path.join(WEB_DIR, "index.html"); // SPA fallback for client-side routes
+        file = path.join(UI_DIR, "index.html"); // SPA fallback for client-side routes
       }
       const headers = { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" };
       // Hashed assets never change; index.html must always be fresh after an update.

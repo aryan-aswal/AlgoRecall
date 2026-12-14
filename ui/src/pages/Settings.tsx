@@ -5,9 +5,9 @@ import {
 } from "../lib/api";
 import { useAuth } from "../lib/auth-context";
 import { useTheme, type ThemeMode } from "../lib/use-theme";
-import { desktop, isDesktop } from "../lib/desktop";
+import { desktop } from "../lib/desktop";
 import { toast } from "sonner";
-import { Bell, BellRing, CalendarDays, KeyRound, RefreshCw, Timer, Repeat, LogOut, HardDrive, Sparkles } from "lucide-react";
+import { Bell, BellRing, CalendarDays, KeyRound, RefreshCw, Timer, Repeat, HardDrive, Sparkles } from "lucide-react";
 import { cn } from "../lib/utils";
 import { Avatar, Button, Group, PageSpinner, Row, Spinner, Switch, Toolbar } from "../components/mac";
 import AiConfigSheet from "../components/AiConfigSheet";
@@ -18,7 +18,7 @@ import { displayNameOf } from "../lib/format";
 
 
 export default function Settings() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const { mode, setMode } = useTheme();
   const [settings, setSettings] = useState<SettingsData | null>(null);
   const [editingProfile, setEditingProfile] = useState(false);
@@ -145,12 +145,12 @@ export default function Settings() {
       </Group>
 
       {/* Reminders */}
-      <Group title="Notifications" footer={isDesktop ? "Shown while AlgoRecall is open or in the Dock. If nothing appears, allow AlgoRecall in System Settings → Notifications." : undefined}>
+      <Group title="Notifications" footer="Shown while AlgoRecall is open or in the Dock. If nothing appears, allow AlgoRecall in System Settings → Notifications.">
         <Row icon={Bell} iconColor="red" label="Study reminders" description="A Mac notification 30 minutes before each study session">
           <Switch checked={settings.pushNotifications} disabled={saving.has("pushNotifications")}
             onChange={(v) => update("pushNotifications", v)} />
         </Row>
-        {isDesktop && desktop?.testNotification && settings.pushNotifications && (
+        {desktop?.testNotification && settings.pushNotifications && (
           <Row icon={BellRing} iconColor="orange" label="Check notifications"
             description="Sends a sample now, so you can allow AlgoRecall when macOS asks">
             <Button onClick={async () => {
@@ -210,18 +210,10 @@ export default function Settings() {
       <CodingProfiles />
 
 
-      {isDesktop ? (
-        <Group>
-          <Row icon={HardDrive} iconColor="gray" label="Stored on this Mac"
-            description="Your profile and study data are saved locally and kept between launches." />
-        </Group>
-      ) : (
-        <Group>
-          <Row icon={LogOut} iconColor="gray" label="Sign out of AlgoRecall">
-            <Button onClick={logout}>Sign Out</Button>
-          </Row>
-        </Group>
-      )}
+      <Group>
+        <Row icon={HardDrive} iconColor="gray" label="Stored on this Mac"
+          description="Your profile and study data are saved locally and kept between launches." />
+      </Group>
 
       {editingProfile && <ProfileSheet onClose={() => setEditingProfile(false)} />}
       {settingUpCalendar && gcreds && (

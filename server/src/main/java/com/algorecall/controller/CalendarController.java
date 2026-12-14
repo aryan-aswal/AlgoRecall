@@ -27,21 +27,6 @@ public class CalendarController {
     private final GoogleCalendarService googleCalendarService;
     private final RevisionService revisionService;
 
-    @PostMapping("/authorize")
-    public ResponseEntity<Map<String, String>> authorizeCalendar(
-            @RequestBody Map<String, String> body,
-            @AuthenticationPrincipal UserDetails userDetails) {
-        String code = body.get("code");
-        String redirectUri = body.getOrDefault("redirectUri", "postmessage");
-        if (code == null || code.isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Authorization code is required"));
-        }
-        googleCalendarService.exchangeAuthCode(userDetails.getUsername(), code, redirectUri);
-        // Auto-sync existing unsynced revisions (async, fire-and-forget)
-        googleCalendarService.syncUnsyncedRevisions(userDetails.getUsername());
-        return ResponseEntity.ok(Map.of("message", "Google Calendar connected"));
-    }
-
     // ─── The user's own Google OAuth client ─────────────────────────
 
     /** {configured, clientId, secretHint, redirectUri}. The secret itself is never returned. */

@@ -1,11 +1,11 @@
-import { NavLink, Outlet, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth-context";
 import {
-  Sun, Code2, BookOpen, PlusCircle, CalendarDays, BarChart3, Settings, LogOut, Bell, TriangleAlert,
+  Sun, Code2, BookOpen, PlusCircle, CalendarDays, BarChart3, Settings, Bell, TriangleAlert,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { getDashboard, getNotifications, type Notification } from "../lib/api";
-import { desktop, isDesktop } from "../lib/desktop";
+import { desktop } from "../lib/desktop";
 import { cn } from "../lib/utils";
 import { Avatar, Button, EmptyState, Spinner } from "./mac";
 import { WelcomeSheet } from "./ProfileSheet";
@@ -33,7 +33,7 @@ const NAV_SECTIONS = [
 ];
 
 export default function AppLayout() {
-  const { user, loading, error, logout, isNewProfile } = useAuth();
+  const { user, loading, error, isNewProfile } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [summary, setSummary] = useState<{ due: number } | null>(null);
@@ -81,25 +81,16 @@ export default function AppLayout() {
     );
   }
 
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return null;
 
   const name = displayNameOf(user);
 
   return (
     <div className="h-full flex">
       {/* Sidebar */}
-      <aside className={cn(
-        "w-[220px] shrink-0 flex flex-col select-none",
-        isDesktop ? "bg-transparent" : "bg-sidebar border-r border-border",
-      )}>
-        <div className="h-[52px] shrink-0 drag-region flex items-center px-4">
-          {!isDesktop && (
-            <div className="flex items-center gap-2">
-              <img src="/logo.svg" alt="" className="w-6 h-6" />
-              <span className="text-sm font-semibold">AlgoRecall</span>
-            </div>
-          )}
-        </div>
+      {/* The window's translucent sidebar material shows through. */}
+      <aside className="w-[220px] shrink-0 flex flex-col select-none bg-transparent">
+        <div className="h-[52px] shrink-0 drag-region" />
 
         <nav className="flex-1 overflow-auto px-2.5 pb-3 space-y-4">
           {NAV_SECTIONS.map((section) => (
@@ -147,12 +138,6 @@ export default function AppLayout() {
             </div>
             <Settings className="w-3.5 h-3.5 text-muted-foreground" />
           </NavLink>
-          {!isDesktop && (
-            <button onClick={logout}
-              className="flex items-center gap-2 h-7 px-2 rounded-md text-sm text-muted-foreground hover:bg-black/[0.03] dark:hover:bg-white/[0.04] w-full">
-              <LogOut className="w-4 h-4" /> Sign Out
-            </button>
-          )}
         </div>
       </aside>
 
