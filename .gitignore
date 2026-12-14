@@ -43,3 +43,6 @@ logs/
 
 # === Personal notes (not part of AlgoRecall) ===
 JIRA_BUG_TRACKER.md
+
+# === Vite cache ===
+.vite/
