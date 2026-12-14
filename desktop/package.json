@@ -1,7 +1,7 @@
 {
   "name": "algorecall-desktop",
   "productName": "AlgoRecall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AlgoRecall for macOS",
   "main": "main.js",
   "private": true,

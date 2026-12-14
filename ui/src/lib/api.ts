@@ -468,7 +468,8 @@ export interface Settings {
   aiCliPath?: string | null;
 }
 
-export type SettingsUpdate = Partial<Omit<Settings, "aiConfigured" | "aiKeyHint">> & { aiApiKey?: string };
+// aiProvider "" resets the choice (AI is then off until set up again).
+export type SettingsUpdate = Partial<Omit<Settings, "aiConfigured" | "aiKeyHint" | "aiProvider">> & { aiApiKey?: string; aiProvider?: AiProviderId | "" };
 
 export async function getSettings() {
   return fetchAPI<Settings>("/users/settings");

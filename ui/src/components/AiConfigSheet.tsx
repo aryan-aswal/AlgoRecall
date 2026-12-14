@@ -9,7 +9,7 @@ const PROVIDER_STYLE: Record<AiProviderId, { mono: string; gradient: string; tag
   claude: { mono: "C", gradient: "linear-gradient(140deg, #E8A47C, #C8643B)", tagline: "Thoughtful planning" },
   openai: { mono: "O", gradient: "linear-gradient(140deg, #4BC79A, #10805F)", tagline: "GPT and compatible APIs" },
   gemini: { mono: "G", gradient: "linear-gradient(140deg, #7FA6FF, #7B5CF0)", tagline: "Free tier available" },
-  "claude-code": { mono: ">_", gradient: "linear-gradient(140deg, #5A5A5F, #1D1D1F)", tagline: "Your Claude subscription, no key" },
+  "claude-code": { mono: ">_", gradient: "linear-gradient(140deg, #5A5A5F, #1D1D1F)", tagline: "Uses your Claude sign-in" },
 };
 const ORDER: AiProviderId[] = ["claude-code", "claude", "openai", "gemini"];
 
@@ -22,6 +22,7 @@ export default function AiConfigSheet({ settings, onClose, onSaved }: {
   const [providers, setProviders] = useState<AiProvider[] | null>(null);
   const [provider, setProvider] = useState<AiProviderId>(settings.aiProvider || "claude");
   const savedProvider = settings.aiProvider || null;
+  const savedIsCli = savedProvider === "claude-code";
   const [key, setKey] = useState("");
   const [showKey, setShowKey] = useState(false);
   const [model, setModel] = useState(settings.aiModel || "");
@@ -86,7 +87,7 @@ export default function AiConfigSheet({ settings, onClose, onSaved }: {
         ...(key.trim() ? { aiApiKey: key.trim() } : {}),
       });
       onSaved(updated);
-      toast.success(`AI planning will use ${info?.name ?? provider}`);
+      toast.success(`AI will use ${info?.name ?? provider}`);
       onClose();
     } catch (e) {
       toast.error((e as Error).message || "Couldn't save AI settings");
@@ -98,11 +99,12 @@ export default function AiConfigSheet({ settings, onClose, onSaved }: {
   const remove = async () => {
     setSaving(true);
     try {
-      onSaved(await updateSettings({ aiApiKey: "" }));
-      toast.success("API key removed");
+      // Claude Code has no key, so turning it off means clearing the provider choice.
+      onSaved(await updateSettings(savedIsCli ? { aiProvider: "", aiApiKey: "" } : { aiApiKey: "" }));
+      toast.success(savedIsCli ? "AI turned off" : "API key removed");
       onClose();
     } catch (e) {
-      toast.error((e as Error).message || "Couldn't remove the key");
+      toast.error((e as Error).message || "Couldn't save AI settings");
     } finally {
       setSaving(false);
     }
@@ -115,7 +117,7 @@ export default function AiConfigSheet({ settings, onClose, onSaved }: {
       width={560}
       footer={
         <>
-          {settings.aiConfigured && <Button variant="toolbar" className="mr-auto text-[var(--sys-red)]" onClick={remove} disabled={saving}>Remove Key</Button>}
+          {settings.aiConfigured && <Button variant="toolbar" className="mr-auto text-[var(--sys-red)]" onClick={remove} disabled={saving}>{savedIsCli ? "Turn Off AI" : "Remove Key"}</Button>}
           <Button onClick={runTest} disabled={test.status === "testing" || (!hasSavedKey && !key.trim())}>
             {test.status === "testing" ? <><Spinner size={13} /> Testing…</> : "Test"}
           </Button>

@@ -13,7 +13,7 @@
 
     <groupId>com.algorecall</groupId>
     <artifactId>algorecall-server</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
     <name>AlgoRecall Server</name>
     <description>DSA Revision Tracking Application</description>
 
