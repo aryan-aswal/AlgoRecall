@@ -1,0 +1,328 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* macOS-style design tokens. --system-accent is replaced with the user's
+   macOS accent color when running inside the desktop app. */
+:root {
+  /* Native controls (time fields, menus, scrollbars) follow the app's appearance. */
+  color-scheme: light;
+  --system-accent: #007AFF;
+
+  --background: #F6F6F6;
+  --foreground: #1D1D1F;
+  --card: #FFFFFF;
+  --card-foreground: #1D1D1F;
+  --popover: rgba(246, 246, 246, 0.82);
+  --popover-foreground: #1D1D1F;
+  --sidebar: #E8E8E8;
+  --primary: var(--system-accent);
+  --primary-foreground: #FFFFFF;
+  --secondary: rgba(0, 0, 0, 0.05);
+  --secondary-foreground: #1D1D1F;
+  --muted: rgba(0, 0, 0, 0.05);
+  --muted-foreground: #86868B;
+  --tertiary-foreground: #AEAEB2;
+  --accent: color-mix(in srgb, var(--primary) 12%, transparent);
+  --accent-foreground: var(--primary);
+  --destructive: #FF3B30;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: rgba(0, 0, 0, 0.14);
+  --ring: color-mix(in srgb, var(--primary) 45%, transparent);
+  --control: #FFFFFF;
+  --field: #FFFFFF;
+  --selection: rgba(0, 0, 0, 0.08);
+  --radius: 10px;
+
+  --sys-red: #FF3B30;
+  --sys-orange: #FF9500;
+  --sys-yellow: #FFCC00;
+  --sys-green: #34C759;
+  --sys-teal: #30B0C7;
+  --sys-blue: #007AFF;
+  --sys-indigo: #5856D6;
+  --sys-purple: #AF52DE;
+  --sys-pink: #FF2D55;
+  --sys-gray: #8E8E93;
+
+  --success: var(--sys-green);
+  --success-foreground: #FFFFFF;
+  --warning: var(--sys-orange);
+  --warning-foreground: #FFFFFF;
+  --chart-1: var(--primary);
+  --chart-2: var(--sys-green);
+  --chart-3: var(--sys-orange);
+  --chart-4: var(--sys-red);
+  --chart-5: var(--sys-purple);
+}
+
+.dark {
+  color-scheme: dark;
+  --system-accent: #0A84FF;
+
+  --background: #1E1E1E;
+  --foreground: #F5F5F7;
+  --card: #2A2A2A;
+  --card-foreground: #F5F5F7;
+  --popover: rgba(40, 40, 40, 0.82);
+  --popover-foreground: #F5F5F7;
+  --sidebar: #2B2B2B;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #F5F5F7;
+  --muted: rgba(255, 255, 255, 0.08);
+  --muted-foreground: #98989D;
+  --tertiary-foreground: #636366;
+  --destructive: #FF453A;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --control: #4A4A4C;
+  --field: rgba(255, 255, 255, 0.05);
+  --selection: rgba(255, 255, 255, 0.1);
+
+  --sys-red: #FF453A;
+  --sys-orange: #FF9F0A;
+  --sys-yellow: #FFD60A;
+  --sys-green: #30D158;
+  --sys-teal: #40C8E0;
+  --sys-blue: #0A84FF;
+  --sys-indigo: #5E5CE6;
+  --sys-purple: #BF5AF2;
+  --sys-pink: #FF375F;
+  --sys-gray: #98989D;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* macOS type scale: caption 11, body 13, title3 15, title2 17, title1 22, large title 26 */
+  --text-xs: 11px;
+  --text-xs--line-height: 14px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 15px;
+  --text-base--line-height: 20px;
+  --text-lg: 17px;
+  --text-lg--line-height: 22px;
+  --text-xl: 22px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 32px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-control: var(--control);
+  --color-field: var(--field);
+  --color-selection: var(--selection);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sys-red: var(--sys-red);
+  --color-sys-orange: var(--sys-orange);
+  --color-sys-yellow: var(--sys-yellow);
+  --color-sys-green: var(--sys-green);
+  --color-sys-teal: var(--sys-teal);
+  --color-sys-blue: var(--sys-blue);
+  --color-sys-indigo: var(--sys-indigo);
+  --color-sys-purple: var(--sys-purple);
+  --color-sys-pink: var(--sys-pink);
+  --color-sys-gray: var(--sys-gray);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: 12px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground text-sm antialiased;
+    overscroll-behavior: none;
+  }
+  /* Mac apps use the arrow cursor for controls, not the pointing hand. */
+  button, a, select, summary, [role="button"] {
+    cursor: default;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 1px;
+    border-radius: 6px;
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 1;
+  }
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+  }
+}
+
+/* Inside the macOS app the window itself provides the translucent sidebar
+   material, so the page background is transparent there. */
+html.desktop, html.desktop body {
+  background: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.desktop input, html.desktop textarea, html.desktop .selectable {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+/* macOS activity indicator: 8 fading spokes */
+@keyframes mac-spinner-fade {
+  from { opacity: 1; }
+  to { opacity: 0.15; }
+}
+.mac-spinner {
+  position: relative;
+  display: inline-block;
+}
+.mac-spinner > i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9%;
+  height: 28%;
+  margin-left: -4.5%;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: 50% 178%;
+  animation: mac-spinner-fade 0.8s linear infinite;
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-sheet-in { animation: sheet-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+.animate-fade-in { animation: fade-in 0.15s ease-out; }
+
+/* ─── Rendered Markdown notes and problem statements ─── */
+:root {
+  --code-bg: #F5F5F7;
+  --hl-keyword: #AD3DA4;
+  --hl-string: #C41A16;
+  --hl-number: #1C00CF;
+  --hl-comment: #707F8C;
+  --hl-title: #326D74;
+  --hl-type: #0B4F79;
+  --hl-attr: #815F03;
+}
+.dark {
+  --code-bg: #1F1F21;
+  --hl-keyword: #FF7AB2;
+  --hl-string: #FF8170;
+  --hl-number: #D9C97C;
+  --hl-comment: #7F8C98;
+  --hl-title: #67B7A4;
+  --hl-type: #5DD8FF;
+  --hl-attr: #FD8F3F;
+}
+.prose-md {
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.prose-md > :first-child { margin-top: 0; }
+.prose-md > :last-child { margin-bottom: 0; }
+.prose-md h1, .prose-md h2, .prose-md h3, .prose-md h4 { font-weight: 650; line-height: 1.3; margin: 1.4em 0 0.5em; letter-spacing: -0.01em; }
+.prose-md h1 { font-size: 19px; }
+.prose-md h2 { font-size: 16px; }
+.prose-md h3, .prose-md h4 { font-size: 14px; }
+.prose-md p { margin: 0.6em 0; }
+.prose-md ul, .prose-md ol { margin: 0.6em 0; padding-left: 1.5em; }
+.prose-md ul { list-style: disc; }
+.prose-md ol { list-style: decimal; }
+.prose-md li { margin: 0.25em 0; }
+.prose-md li > p { margin: 0.2em 0; }
+.prose-md a { color: var(--primary); }
+.prose-md a:hover { text-decoration: underline; }
+.prose-md strong { font-weight: 600; }
+.prose-md hr { border: 0; border-top: 1px solid var(--border); margin: 1.2em 0; }
+.prose-md blockquote { border-left: 3px solid var(--border); padding-left: 0.9em; color: var(--muted-foreground); margin: 0.8em 0; }
+.prose-md img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.6em 0; background: #fff; }
+.prose-md table { border-collapse: collapse; margin: 0.8em 0; font-size: 12.5px; display: block; overflow-x: auto; }
+.prose-md th, .prose-md td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+.prose-md th { background: var(--muted); font-weight: 600; }
+.prose-md code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-md pre {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0.8em 0;
+  overflow-x: auto;
+  white-space: pre;
+}
+.prose-md pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
+.prose-md .md-code { margin: 0.8em 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--code-bg); }
+.prose-md .md-code pre { margin: 0; border: 0; border-radius: 0; }
+.prose-md .md-code-lang { font-size: 11px; font-weight: 600; color: var(--muted-foreground); padding: 6px 12px; border-bottom: 1px solid var(--border); }
+/* Problem statements: examples are <pre> blocks with bold labels. */
+.prose-md.statement pre { white-space: pre-wrap; }
+.prose-md.statement pre strong { font-weight: 600; color: var(--foreground); }
+
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta .hljs-keyword { color: var(--hl-keyword); }
+.hljs-string, .hljs-regexp, .hljs-char { color: var(--hl-string); }
+.hljs-number { color: var(--hl-number); }
+.hljs-comment, .hljs-quote { color: var(--hl-comment); font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: var(--hl-title); }
+.hljs-type, .hljs-title.class_, .hljs-class .hljs-title { color: var(--hl-type); }
+.hljs-attr, .hljs-attribute, .hljs-meta, .hljs-variable, .hljs-params { color: var(--hl-attr); }
+
+/* ─── Toolbar: collapse to icons when the window is narrow (as macOS toolbars do) ─── */
+.toolbar { container: toolbar / inline-size; }
+.toolbar .label-short { display: none; }
+@container toolbar (max-width: 600px) {
+  .toolbar-items .btn-label, .toolbar-items .label-long { display: none; }
+  .toolbar-items .label-short { display: inline; }
+}

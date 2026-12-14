@@ -1,0 +1,45 @@
+# === Java / Maven ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# === IDE ===
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Maven Wrapper ===
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# === Secrets & Credentials ===
+**/credentials.json
+**/application-local.yml
+**/*.env
+.env
+.env.*
+
+# === Build / Runtime ===
+*.pid
+logs/
+
+# === Claude Code session files ===
+.claude/
+
+# === Personal notes (not part of AlgoRecall) ===
+JIRA_BUG_TRACKER.md

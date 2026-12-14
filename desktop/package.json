@@ -1,0 +1,62 @@
+{
+  "name": "algorecall-desktop",
+  "productName": "AlgoRecall",
+  "version": "1.0.0",
+  "description": "AlgoRecall for macOS",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dir --arm64 && codesign --force --deep --sign - dist/mac-arm64/AlgoRecall.app && electron-builder --mac dmg --arm64 --prepackaged dist/mac-arm64/AlgoRecall.app"
+  },
+  "build": {
+    "appId": "com.algorecall.desktop",
+    "productName": "AlgoRecall",
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/jre",
+        "to": "jre"
+      },
+      {
+        "from": "resources/pgsql",
+        "to": "pgsql"
+      },
+      {
+        "from": "resources/web",
+        "to": "web"
+      },
+      {
+        "from": "resources/algorecall-server.jar",
+        "to": "algorecall-server.jar"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "artifactName": "AlgoRecall-${version}-arm64.${ext}"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "results": {
+  "id": 700135,
+  "problem_name": "Inorder Traversal",
+  "problem_type_text": "Function",
+  "slug": "inorder-traversal",
+  "difficulty": "Basic",
+  "custom_input_format": "<p>The tree in the input is given in the form of a string as described below.&nbsp;</p>\n<ol>\n<li dir=\"ltr\">\n<p dir=\"ltr\">The values in the string are in the order of level order traversal of the tree where, numbers denotes node values, and a character &ldquo;N&rdquo; denotes NULL child.</p>\n</li>\n<li dir=\"ltr\">\n<p dir=\"ltr\">For example:<br />&nbsp;<img style=\"height: 251px; width: 500px;\" src=\"https://media.geeksforgeeks.org/wp-content/uploads/20200124141533/Untitled-Diagram65.jpg\" alt=\"\" /><br />For the above tree, the string will be: 1 2 3 N N 4 6 N 5 N N 7 N</p>\n</li>\n</ol>\n<p><strong>Example:</strong></p>\n<pre><span style=\"font-size: 12pt;\">1 3 2</span></pre>",
+  "all_submissions": 227912,
+  "accuracy": "67.15%",
+  "tags": {
+   "company_tags": [
+    "Amazon",
+    "Snapdeal",
+    "Adobe"
+   ],
+   "topic_tags": [
+    "Tree"
+   ]
+  },
+  "problem_question": "<p><span style=\"font-size: 18px;\">Given a <strong> root </strong>of a Binary Tree, your task is to return its<strong> </strong>Inorder Traversal.</span></p>\n<p><span style=\"font-size: 18px;\"><span style=\"font-size: 18px;\"><strong>Note: </strong>An inorder traversal first visits the left child (including its entire subtree), then visits the node, and finally visits the right child (including its entire subtree).</span></span></p>\n<p><span style=\"font-size: 18px;\"><strong>Examples:</strong></span></p>\n<pre><span style=\"font-size: 18px;\"><strong>Input: </strong>root = [1, 2, 3, 4, 5]<br />      <img style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;\" src=\"https://media.geeksforgeeks.org/img-practice/prod/addEditProblem/912454/Web/Other/blobid0_1758796476.webp\" width=\"328\" height=\"227\" />  &nbsp; &nbsp; \n<strong>Output: </strong>[4, 2, 5, 1, 3]<br /><strong>Explanation:</strong> The inorder traversal of the given binary tree is [4, 2, 5, 1, 3].</span></pre>\n<pre><span style=\"font-size: 18px;\"><strong>Input: </strong>root = [8, 1, 5, N, 7, 10, 6, N, 10, 6]<br />       <img src=\"https://media.geeksforgeeks.org/img-practice/prod/addEditProblem/912454/Web/Other/blobid1_1758796530.webp\" width=\"278\" height=\"289\" /> &nbsp; &nbsp; &nbsp; \n<strong>Output: </strong>[1, 7, 10, 8, 6, 10, 5, 6]<br /><strong>Explanation:</strong> The inorder traversal of the given binary tree is [1, 7, 10, 8, 6, 10, 5, 6]</span>.</pre>\n<p><span style=\"font-size: 18px;\"><strong>Constraints:<br /></strong></span><span style=\"font-size: 18px;\">1 &le; number of nodes &le; 3*10<sup>4</sup><sup style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;\"><br /></sup></span><span style=\"font-size: 18px;\">0 &le; node-&gt;data &le; 10<sup style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;\">5</sup><br /></span></p>",
+  "article_list": [
+   "https://www.geeksforgeeks.org/inorder-traversal-of-binary-tree/",
+   "https://www.geeksforgeeks.org/inorder-tree-traversal-without-recursion-and-without-stack/"
+  ],
+  "author": "kartik",
+  "constraints_display": "1 \u2264 size of binary tree \u2264 3*10^4\n0 \u2264 Node.data \u2264 10^5",
+  "time_to_solve": 15,
+  "expected_time_complexity": "O(n)",
+  "expected_auxiliary_space": "O(1)"
+ },
+ "status": true
+}

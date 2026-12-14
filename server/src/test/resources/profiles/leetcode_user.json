@@ -1,0 +1,58 @@
+{
+ "data": {
+  "matchedUser": {
+   "username": "lee215",
+   "profile": {
+    "ranking": 95804,
+    "realName": "lee",
+    "userAvatar": "https://assets.leetcode.com/users/lee215/avatar_1551541889.png"
+   },
+   "submitStatsGlobal": {
+    "acSubmissionNum": [
+     {
+      "difficulty": "All",
+      "count": 719
+     },
+     {
+      "difficulty": "Easy",
+      "count": 129
+     },
+     {
+      "difficulty": "Medium",
+      "count": 432
+     },
+     {
+      "difficulty": "Hard",
+      "count": 158
+     }
+    ]
+   },
+   "userCalendar": {
+    "streak": 3,
+    "totalActiveDays": 52
+   }
+  },
+  "recentAcSubmissionList": [
+   {
+    "titleSlug": "smallest-balanced-split-queries",
+    "title": "Smallest Balanced Split Queries",
+    "timestamp": "1797134978"
+   },
+   {
+    "titleSlug": "longest-subsequence-with-prime-differences-ii",
+    "title": "Longest Subsequence With Prime Differences II",
+    "timestamp": "1797134812"
+   },
+   {
+    "titleSlug": "longest-subsequence-with-prime-differences-i",
+    "title": "Longest Subsequence With Prime Differences I",
+    "timestamp": "1797134716"
+   },
+   {
+    "titleSlug": "smallest-balanced-split-queries",
+    "title": "Smallest Balanced Split Queries",
+    "timestamp": "1797000000"
+   }
+  ]
+ }
+}

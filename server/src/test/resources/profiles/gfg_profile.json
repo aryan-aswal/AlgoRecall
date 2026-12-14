@@ -1,0 +1,23 @@
+{
+ "message": "data retrieved successfully",
+ "data": {
+  "name": "Sample User",
+  "profile_image_url": "https://media.geeksforgeeks.org/img-practice/user_web-1598433228.svg",
+  "is_campus_ambassador": false,
+  "practice_course_visibility": true,
+  "organization_name": null,
+  "organization_slug": null,
+  "campus_ambassador": null,
+  "school": null,
+  "designation": null,
+  "score": 70,
+  "monthly_score": 0,
+  "total_problems_solved": 46,
+  "pod_solved_longest_streak": 0,
+  "pod_solved_global_longest_streak": 1960,
+  "pod_solved_current_streak": 0,
+  "pod_correct_submissions_count": 0,
+  "pod_solved_current_streak_incl_timemachine": 0,
+  "total_articles_published": 0
+ }
+}

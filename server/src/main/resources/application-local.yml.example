@@ -1,0 +1,15 @@
+# Copy this file as application-local.yml and fill in your real values.
+# application-local.yml is gitignored and will NOT be committed.
+# Activate with: --spring.profiles.active=local
+
+spring:
+  datasource:
+    username: postgres
+    password: your-db-password
+
+  jpa:
+    show-sql: true
+
+app:
+  jwt:
+    secret: your-jwt-secret-hex-key

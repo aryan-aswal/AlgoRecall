@@ -1,0 +1,5 @@
+{"data":{"userProgressQuestionList":{"totalNum":3,"questions":[
+ {"frontendId":"1","title":"Two Sum","titleSlug":"two-sum","lastSubmittedAt":"2024-03-05T10:15:30+00:00"},
+ {"frontendId":"20","title":"Valid Parentheses","titleSlug":"valid-parentheses","lastSubmittedAt":"1709635200"},
+ {"frontendId":"3000","title":"Not In Catalog","titleSlug":"not-in-catalog","lastSubmittedAt":null}
+]}}}

@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: algorecall-server
+
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://host.containers.internal:5432/algorecall
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    generate-ddl: true
+    properties:
+      hibernate:
+        default_schema: public
+        format_sql: false
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+app:
+  timezone: ${APP_TIMEZONE:}   # empty -> JVM system default zone
+  frontend-url: ${APP_FRONTEND_URL:https://algo-recall-seven.vercel.app}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: 2592000000
+  import:
+    enabled: true
+  notification:
+    reminder-minutes: 30
+  google:
+    calendar:
+      enabled: true
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+      # System-browser OAuth flow: Google redirects here; must be registered on the OAuth client.
+      redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:47822/api/calendar/oauth/callback}
